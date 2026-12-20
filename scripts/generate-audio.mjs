@@ -20,8 +20,26 @@
 //
 // Without ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID this exits quietly.
 
+// Finishing (applies to every MP3 built from now on; MP3s already published are left as
+// they are):
+// - Denoise: the cloned voice carries a faint room rumble from its training recordings.
+//   Each new MP3 gets a gentle high-pass plus spectral noise reduction, using a quiet gap
+//   in the episode itself as the noise sample.
+// - Meditation music: wrap a guided meditation in the script with lines of their own:
+//
+//     <!-- meditation -->
+//     ...the meditation...
+//     <!-- /meditation -->
+//
+//   A soft ambient bed (content/audio-music/meditation-pad.mp3) fades in under that
+//   stretch and fades out after it. With no closing marker it runs to the end of the
+//   episode and rings out a few seconds after the last word. The markers are never read
+//   aloud. Needs ffmpeg (the workflow installs it).
+
+import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const API_KEY = process.env.ELEVENLABS_API_KEY || "";
@@ -237,6 +255,97 @@ async function speak(text, previousText, nextText, model = MODEL_ID) {
   throw new Error("ElevenLabs kept failing after 3 attempts");
 }
 
+// ---- Finishing: denoise and meditation music ----
+
+const MUSIC_FILE = "content/audio-music/meditation-pad.mp3";
+const MUSIC_GAIN_DB = -24; // the bed sits roughly 16 dB under the voice
+const MUSIC_FADE_IN = 5;
+const MUSIC_FADE_OUT = 6;
+const MUSIC_LEAD = 1.5; // the bed starts this long before the meditation's first word
+const DENOISE = "highpass=f=80:poles=2";
+const DENOISE_NR = 15; // dB of noise reduction; higher gets watery
+
+const MEDITATION_OPEN = /^\s*<!--\s*meditation\s*-->\s*$/i;
+const MEDITATION_CLOSE = /^\s*<!--\s*\/\s*meditation\s*-->\s*$/i;
+
+// Splits a script body at the meditation markers. Without markers it is one plain
+// segment, so pieces (and their cache) come out exactly as before.
+function segments(body) {
+  const out = [{ text: "", music: false }];
+  for (const line of body.split("\n")) {
+    if (MEDITATION_OPEN.test(line)) out.push({ text: "", music: true });
+    else if (MEDITATION_CLOSE.test(line)) out.push({ text: "", music: false });
+    else out[out.length - 1].text += `${line}\n`;
+  }
+  return out.filter((segment) => segment.text.trim());
+}
+
+function narrationText(body) {
+  return segments(body)
+    .map((segment) => segment.text)
+    .join("\n");
+}
+
+function seconds(file) {
+  return parseFloat(
+    execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString(),
+  );
+}
+
+// A quiet stretch of the episode itself, used as the noise sample.
+function noiseSample(file) {
+  const out = spawnSync(
+    "ffmpeg",
+    ["-hide_banner", "-i", file, "-af", "silencedetect=n=-45dB:d=0.7", "-f", "null", "-"],
+    { encoding: "utf8" },
+  ).stderr;
+  const re = /silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g;
+  let match;
+  while ((match = re.exec(out))) {
+    const start = parseFloat(match[1]);
+    const end = parseFloat(match[2]);
+    if (start > 2 && end - start >= 0.7) return [start + 0.1, end - 0.1];
+  }
+  return null;
+}
+
+// Turns the raw narration into the finished MP3. musicSpans are [start, end] seconds.
+function finish(rawFile, outFile, musicSpans) {
+  const duration = seconds(rawFile);
+  const sample = noiseSample(rawFile);
+  const sampleCmd = sample ? `asendcmd=c='${sample[0].toFixed(2)} afftdn sn start; ${sample[1].toFixed(2)} afftdn sn stop',` : "";
+  const spans = fs.existsSync(MUSIC_FILE) ? musicSpans : [];
+  if (musicSpans.length && !spans.length) log(`${MUSIC_FILE} is missing; no meditation music added.`);
+  const ringOut = spans.some(([, end]) => end >= duration - 0.5) ? MUSIC_FADE_OUT : 0;
+
+  let graph = `[0:a]aresample=44100,${DENOISE},${sampleCmd}afftdn=nr=${DENOISE_NR}:nf=-60:tn=0`;
+  graph += ringOut ? `,apad=pad_dur=${ringOut}[voice]` : "[voice]";
+  const args = ["-hide_banner", "-v", "error", "-y", "-i", rawFile];
+  if (spans.length) {
+    args.push("-stream_loop", "-1", "-i", MUSIC_FILE);
+    graph += `;[1:a]aresample=44100,volume=${MUSIC_GAIN_DB}dB,asplit=${spans.length}${spans.map((_, i) => `[m${i}]`).join("")}`;
+    spans.forEach(([start, end], i) => {
+      const from = Math.max(0, start - MUSIC_LEAD);
+      const stop = Math.min(end, duration) + (end >= duration - 0.5 ? ringOut : MUSIC_FADE_OUT);
+      const length = stop - from;
+      const delay = Math.round(from * 1000);
+      graph +=
+        `;[m${i}]atrim=0:${length.toFixed(2)},afade=t=in:d=${MUSIC_FADE_IN},` +
+        `afade=t=out:st=${Math.max(0, length - MUSIC_FADE_OUT).toFixed(2)}:d=${MUSIC_FADE_OUT},` +
+        `adelay=${delay}|${delay}[b${i}]`;
+    });
+    graph += `;[voice]${spans.map((_, i) => `[b${i}]`).join("")}amix=inputs=${spans.length + 1}:normalize=0:duration=first[out]`;
+  } else {
+    graph += ";[voice]anull[out]";
+  }
+  args.push("-filter_complex", graph, "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "128k", outFile);
+  execFileSync("ffmpeg", args, { stdio: ["ignore", "inherit", "inherit"] });
+  log(
+    `${path.basename(outFile)}: denoised${sample ? "" : " (no quiet gap found for a noise sample)"}` +
+      (spans.length ? `, meditation music under ${spans.map(([a, b]) => `${a.toFixed(0)}–${b.toFixed(0)}s`).join(", ")}` : ""),
+  );
+}
+
 function addAudioLine(postFile, slug) {
   const text = fs.readFileSync(postFile, "utf8");
   const match = text.match(/^---\n([\s\S]*?)\n---/);
@@ -315,7 +424,15 @@ async function main() {
       continue;
     }
 
-    const parts = chunk(body);
+    // Pieces never cross a meditation marker, so the music can start and stop on a piece edge.
+    const parts = [];
+    const musicPart = [];
+    for (const segment of segments(body)) {
+      for (const part of chunk(segment.text)) {
+        parts.push(part);
+        musicPart.push(segment.music);
+      }
+    }
     for (const part of parts) keep.add(path.basename(cacheFile(part, model)));
 
     // The version covers the text and the dictionary entries it uses.
@@ -334,9 +451,11 @@ async function main() {
     const fresh = !hasMp3; // a deleted MP3 means a full new take
     log(`${key}: ${body.length} characters in ${parts.length} pieces with ${model}${fresh ? " (full new take)" : " (only changed pieces)"}`);
     const audio = [];
+    const pieceFiles = [];
     let reused = 0;
     for (let i = 0; i < parts.length; i++) {
       const file = cacheFile(parts[i], model);
+      pieceFiles.push(file);
       if (!fresh && fs.existsSync(file)) {
         audio.push(fs.readFileSync(file));
         reused++;
@@ -350,7 +469,22 @@ async function main() {
     }
     if (reused) log(`${key}: reused ${reused} of ${parts.length} pieces`);
     fs.mkdirSync(path.dirname(mp3File), { recursive: true });
-    fs.writeFileSync(mp3File, Buffer.concat(audio));
+    // Where each meditation sits in time, from the length of each piece.
+    const spans = [];
+    let clock = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const length = seconds(pieceFiles[i]);
+      if (musicPart[i]) {
+        const last = spans[spans.length - 1];
+        if (last && musicPart[i - 1]) last[1] = clock + length;
+        else spans.push([clock, clock + length]);
+      }
+      clock += length;
+    }
+    const rawFile = path.join(os.tmpdir(), `${path.basename(mp3File, ".mp3")}-raw.mp3`);
+    fs.writeFileSync(rawFile, Buffer.concat(audio));
+    finish(rawFile, mp3File, spans);
+    fs.rmSync(rawFile);
     if (postFile) addAudioLine(postFile, key);
     manifest[key] = version;
     made.push(key);
