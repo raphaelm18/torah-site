@@ -1,6 +1,15 @@
 # Hebrew in the audio (the spoken scripts only; written posts keep full Hebrew)
 
-The voice clone reads Hebrew inside English only partly well: "ch" becomes "cheese" or a plain h, and longer words come out half-Israeli, half old-world. So audio scripts use Hebrew only from the safe list below; everything else is said in English.
+The voice clone reads Hebrew inside English only partly well: "ch" becomes "cheese" or a plain h, and longer words come out half-Israeli, half old-world.
+
+## The rule (from December 2026): lean into Hebrew, with an approval pass
+The classes are for a somewhat educated audience and work from first principles, so translating the key word often loses the point ("the Lord" says nothing; "gedilim, twisted cords" does).
+- **Hebrew when the word itself is the point:** the word in the verse, a letter, the term being unpacked (echad, aleph, chet, gedilim...). English when it's just background.
+- **Gloss at first mention:** "echad, one", so newer listeners aren't lost.
+- **Approval pass before narrating:** list every Hebrew word in the script that isn't on the safe list below, record one short numbered check sample (`content/audio-samples/`), and send it to Zorro. Words that pass join the safe list and hebrew.tsv permanently. A failed word gets one respelling retry, then goes to English for that episode. Narrate the episode only after the pass.
+- **Key lines in his own voice:** for a Hebrew line that really matters (the Shema, a key verse, a blessing), Zorro can record those few seconds himself and send the audio file (a phone voice memo attached to the chat, not voice mode, which only sends text). Claude splices it into the episode in place of the clone. Full Hebrew phrases, verses and blessings in the clone stay English unless they pass a check.
+
+Until a word has passed, the lists below still apply.
 
 ## Safe: say these in Hebrew
 - Names of people: Moshe, Avraham, Yitzchak, Yaakov, Yosef, David, Shlomo, Aharon, Rabbi Akiva, Hillel, Shammai, Rebbe Nachman, Rav Guy (and other names in hebrew.tsv, which sounded right)
@@ -11,6 +20,6 @@ The voice clone reads Hebrew inside English only partly well: "ch" becomes "chee
 ## English: say these in English
 - Any word with a chet or chaf sound: kindness (chesed), the sages (Chazal), the Hebrew Bible (Tanakh), Jewish law (halacha), the Code of Jewish Law (Shulchan Aruch), refining (zikuch), the commandments without obvious reasons (chukim), faith or trust (emunah, bitachon)
 - Book names (Bereshit, Shemot, Devarim...): place the scene instead ("near the end of the Torah, in Moshe's last speeches...")
-- Hebrew phrases, verses and blessings: English, always (blessings in Hebrew sounded off)
-- Any Hebrew word not on the safe list: English, until it passes a pronunciation check and is added here
+- Hebrew phrases, verses and blessings in the cloned voice: English (blessings in Hebrew sounded off), unless Zorro records the line himself to splice in, or it passes a check
+- Background Hebrew not on the safe list: English. Hebrew that is the point of the passage: put it through the approval pass above
 - French names (Aimé Pallière): keep the name in the audio, read the American way. The voice can't switch to a French accent mid-sentence (no French r), so no respelling.
