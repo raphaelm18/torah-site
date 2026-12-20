@@ -22,7 +22,7 @@ But that still felt too tidy to me. I wanted to pull out the actual words, and s
 
 The first word means listen. Rabbi Sacks argued it can’t be translated into English. It holds hearing, listening, understanding, taking it in, and responding, all at once.
 
-My own picture is a posture. Open chest. Palms up. Someone about to receive. You’re giving yourself the chance to be a small version of a prophet, opening up for a download. I don’t mean you should expect a vision like Moshe. Or that this works like mushrooms. But I think we’ve all had moments where something landed in us that we didn’t put there. That’s the whole word. In the next second, you’re going to take something in. <break time="1.0s" />
+My own picture is a posture. Open chest. Palms up. Someone about to receive. You’re giving yourself the chance to be a small version of a prophet, opening up for a download. I don’t mean you should expect a vision like Moshe. Or some kind of altered state. But I think we’ve all had moments where something landed in us that we didn’t put there. That’s the whole word. In the next second, you’re going to take something in. <break time="1.0s" />
 
 The custom backs this up. The Gemara tells about the great sage who edited the Mishnah. In the middle of teaching, he’d pass his hand over his face. That was his Shema. We cover our eyes to this day. Shut off the world in front of you, and listening is what’s left.
 
