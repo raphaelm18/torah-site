@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Georgia, serif">
+  <rect width="760" height="230" fill="#FBF8F3"/>
+  <text x="24" y="36" font-size="17" font-weight="bold" fill="#1E1A16">Six words of testimony: you tell your own people what is true</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="24" y="60" width="108" height="76" rx="8" fill="none" stroke="#1E1A16" stroke-width="1.25"/>
+    <text x="78" y="86" font-weight="bold" fill="#1E1A16">Shema</text>
+    <text x="78" y="105" font-size="12.5" fill="#1E1A16">Listen</text>
+    <text x="78" y="122" font-size="12" fill="#6B635A">take it in</text>
+
+    <rect x="144" y="60" width="108" height="76" rx="8" fill="none" stroke="#1E1A16" stroke-width="1.25"/>
+    <text x="198" y="86" font-weight="bold" fill="#1E1A16">Yisrael</text>
+    <text x="198" y="105" font-size="12.5" fill="#1E1A16">Israel</text>
+    <text x="198" y="122" font-size="12" fill="#6B635A">you included</text>
+
+    <rect x="264" y="60" width="108" height="76" rx="8" fill="none" stroke="#1E1A16" stroke-width="1.25"/>
+    <text x="318" y="86" font-weight="bold" fill="#1E1A16">Adonai</text>
+    <text x="318" y="105" font-size="12.5" fill="#1E1A16">the Lord</text>
+    <text x="318" y="122" font-size="12" fill="#6B635A">above, mercy</text>
+
+    <rect x="384" y="60" width="108" height="76" rx="8" fill="none" stroke="#1E1A16" stroke-width="1.25"/>
+    <text x="438" y="86" font-weight="bold" fill="#1E1A16">Eloheinu</text>
+    <text x="438" y="105" font-size="12.5" fill="#1E1A16">our God</text>
+    <text x="438" y="122" font-size="12" fill="#6B635A">ours, justice</text>
+
+    <rect x="504" y="60" width="108" height="76" rx="8" fill="none" stroke="#1E1A16" stroke-width="1.25"/>
+    <text x="558" y="86" font-weight="bold" fill="#1E1A16">Adonai</text>
+    <text x="558" y="105" font-size="12.5" fill="#1E1A16">the Lord</text>
+    <text x="558" y="122" font-size="12" fill="#6B635A">above, mercy</text>
+
+    <rect x="624" y="60" width="112" height="76" rx="8" fill="#A2462A" fill-opacity="0.1" stroke="#A2462A" stroke-width="2"/>
+    <text x="680" y="86" font-weight="bold" fill="#1E1A16">Echad</text>
+    <text x="680" y="105" font-size="12.5" fill="#1E1A16">One</text>
+    <text x="680" y="122" font-size="12" fill="#6B635A">everything in it</text>
+  </g>
+  <path d="M78 140V172H680V140" fill="none" stroke="#A2462A" stroke-width="1.25"/>
+  <circle cx="78" cy="140" r="3" fill="#A2462A"/>
+  <circle cx="680" cy="140" r="3" fill="#A2462A"/>
+  <text x="380" y="196" text-anchor="middle" font-size="13" fill="#1E1A16">The large ayin and large dalet in the scroll spell ed, witness</text>
+</svg>
