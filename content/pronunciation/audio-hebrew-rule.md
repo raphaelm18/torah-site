@@ -12,15 +12,19 @@ The classes are for a somewhat educated audience and work from first principles,
 Until a word has passed, the lists below still apply.
 
 ## Safe: say these in Hebrew
-- Names of people: Moshe, Avraham, Yitzchak, Yaakov, Yosef, David, Shlomo, Aharon, Rabbi Akiva, Hillel, Shammai, Rebbe Nachman, Rav Guy (and other names in hebrew.tsv, which sounded right)
+- Names of people: Moshe, Avraham, Yitzchak, Yaakov, Yosef, David, Shlomo, Aharon, Rabbi Akiva, Hillel, Shammai, Rabbi Nachman, Rav Guy (and other names in hebrew.tsv, which sounded right)
 - Places: Sinai only. Say Israel, the people of Israel, the land of Israel, the children of Israel, the children of Noah, Egypt and Jerusalem in English.
 - Sources by name: the Rambam, the Ramban, Rashi, the Gemara, the Mishnah, the Talmud, the Zohar, the Tanya, Chabad (said "Habad")
-- Words: Torah, Shabbat, mitzvah, mitzvahs (never "mitzvot", which sounded off), bracha, brachot, parasha, kosher, Kabbalah, Sinai, Hanukkah, kiddush, kippah, tefillin, matzah, tzedakah, midrash, Shaddai, domem, ratzon, mussar, middah, middot (passed December 2026), Megillah, Esther, Shema, mezuzah, yeshiva, Sukkot, sukkah, lulav, Kohelet (say "Kohelet, the book of Ecclesiastes" at first mention), hevel and the phrase "hevel havalim, hakol havel", tzitzit (respelled tsitsit in hebrew.tsv; passed the ear check December 2026), and the letters shin, dalet, yud (dalet and Purim have respellings in hebrew.tsv)
+- Words: Torah, Shabbat, mitzvah, mitzvahs (never "mitzvot", which sounded off), bracha, brachot, parasha, kosher, Kabbalah, Sinai, Hanukkah, kiddush, kippah, tefillin, matzah, tzedakah, midrash, Shaddai, domem, tzomeach, ratzon, sefirot, mussar, middah, middot, kavod, gam zu l'tova, peyot, aliyah, Modeh Ani, mikveh, Tevet, Tammuz, Adar, Kislev, Cheshvan, Rosh Hashanah, Yom Kippur, Simchat Torah, Shavuot, Purim, Sefer Yetzirah, Shaarei Kedusha, Alei Shur (passed December 2026), Megillah, Esther, Shema, mezuzah, yeshiva, Sukkot, sukkah, lulav, Kohelet (say "Kohelet, the book of Ecclesiastes" at first mention), hevel and the phrase "hevel havalim, hakol havel", tzitzit (respelled tsitsit in hebrew.tsv; passed the ear check December 2026), and the letters shin, dalet, yud (dalet and Purim have respellings in hebrew.tsv)
+
+- Names passed December 2026: Chava, Korach (the end is a bit hard, but he wants it left alone), Dina, Shimon, Levi, Haman, Achashverosh, the Arizal, Rabbi Yehuda Ashlag, Rabbi Moshe Feinstein, Rabbi Shlomo Wolbe, Rabbi Akiva Tatz, Kotzk, the Vilna Gaon
+- Waiting on the second check: dvekut, Mordechai, chai, medaber, Maharal, Rabbi Alon Anava
 
 ## Titles
 - Say "Rabbi" for every rabbi, never "Rebbe" (it sounds too intimate, or only like a Hasidic master). Rav Guy stays Rav Guy.
 
 ## English: say these in English
+- Passover, not Pesach (his call, December 2026)
 - Any word with a chet or chaf sound: kindness (chesed), the sages (Chazal), the Hebrew Bible (Tanakh), Jewish law (halacha), the Code of Jewish Law (Shulchan Aruch), polishing (zikuch; the Hebrew was ruined in the December 2026 check), the commandments without obvious reasons (chukim), faith or trust (emunah, bitachon)
 - Book names (Bereshit, Shemot, Devarim...): place the scene instead ("near the end of the Torah, in Moshe's last speeches...")
 - Hebrew phrases, verses and blessings in the cloned voice: English (blessings in Hebrew sounded off), unless Zorro records the line himself to splice in, or it passes a check

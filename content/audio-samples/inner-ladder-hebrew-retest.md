@@ -1,5 +1,5 @@
 ---
-status: ready
+status: draft
 ---
 
 Second Hebrew check. Only the words that missed.
