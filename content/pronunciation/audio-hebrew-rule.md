@@ -20,8 +20,8 @@ Until a word has passed, the lists below still apply.
 - Names passed December 2026: Chava, Korach (the end is a bit hard, but he wants it left alone), Dina, Shimon, Levi, Haman, Achashverosh, the Arizal, Rabbi Yehuda Ashlag, Rabbi Moshe Feinstein, Rabbi Shlomo Wolbe, Rabbi Akiva Tatz, Kotzk, the Vilna Gaon
 - Passed the second check (December 2026): dvekut (respelled d'veikut, his pick of four), Mordechai (respelled Mordehai)
 - Also passed: chai (respelled high), Maharal (as written), Rabbi Alon Anava (as written)
-- Waiting on the third check: medaber, and the word Rabbi itself (the clone says "Rebbe" even when the script says Rabbi)
-- Do NOT add "Rabbi" to hebrew.tsv: it would re-narrate every published episode that uses it. Put the winning respelling in the new scripts instead.
+- Also passed: medaber (respelled meh dah bear). "Rabbi" stays plain Rabbi for everyone, old and modern; the clone says it the Hebrew way and he chose to keep it.
+- Do NOT add "Rabbi" to hebrew.tsv: it would re-narrate every published episode that uses it.
 
 ## Titles
 - Say "Rabbi" for every rabbi, never "Rebbe" (it sounds too intimate, or only like a Hasidic master). Rav Guy stays Rav Guy.
