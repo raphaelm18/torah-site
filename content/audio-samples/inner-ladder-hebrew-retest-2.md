@@ -1,5 +1,5 @@
 ---
-status: ready
+status: draft
 ---
 
 Third Hebrew check. Medaber, and how I say rabbi.
