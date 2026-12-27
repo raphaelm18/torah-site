@@ -1,5 +1,5 @@
 ---
-status: ready
+status: draft
 ---
 
 Hebrew check for The Inner Ladder and the holidays. Each group comes after its number.
