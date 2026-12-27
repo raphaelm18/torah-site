@@ -18,7 +18,8 @@ Until a word has passed, the lists below still apply.
 - Words: Torah, Shabbat, mitzvah, mitzvahs (never "mitzvot", which sounded off), bracha, brachot, parasha, kosher, Kabbalah, Sinai, Hanukkah, kiddush, kippah, tefillin, matzah, tzedakah, midrash, Shaddai, domem, tzomeach, ratzon, sefirot, mussar, middah, middot, kavod, gam zu l'tova, peyot, aliyah, Modeh Ani, mikveh, Tevet, Tammuz, Adar, Kislev, Cheshvan, Rosh Hashanah, Yom Kippur, Simchat Torah, Shavuot, Purim, Sefer Yetzirah, Shaarei Kedusha, Alei Shur (passed December 2026), Megillah, Esther, Shema, mezuzah, yeshiva, Sukkot, sukkah, lulav, Kohelet (say "Kohelet, the book of Ecclesiastes" at first mention), hevel and the phrase "hevel havalim, hakol havel", tzitzit (respelled tsitsit in hebrew.tsv; passed the ear check December 2026), and the letters shin, dalet, yud (dalet and Purim have respellings in hebrew.tsv)
 
 - Names passed December 2026: Chava, Korach (the end is a bit hard, but he wants it left alone), Dina, Shimon, Levi, Haman, Achashverosh, the Arizal, Rabbi Yehuda Ashlag, Rabbi Moshe Feinstein, Rabbi Shlomo Wolbe, Rabbi Akiva Tatz, Kotzk, the Vilna Gaon
-- Waiting on the second check: dvekut, Mordechai, chai, medaber, Maharal, Rabbi Alon Anava
+- Passed the second check (December 2026): dvekut (respelled d'veikut, his pick of four), Mordechai (respelled Mordehai)
+- Waiting on the second check: chai, medaber, Maharal, Rabbi Alon Anava
 
 ## Titles
 - Say "Rabbi" for every rabbi, never "Rebbe" (it sounds too intimate, or only like a Hasidic master). Rav Guy stays Rav Guy.
