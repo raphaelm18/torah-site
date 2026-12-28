@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 388" fill="none" font-family="Georgia, serif">
+  <title>Four levels, four tests</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E1A16"/></marker></defs>
+  <rect width="760" height="388" fill="#FBF8F3"/>
+  <text x="24" y="38" fill="#1E1A16" font-size="17" font-weight="bold">Four levels, four tests</text>
+  <rect x="160" y="64" width="576" height="60" rx="6" fill="#A2462A" fill-opacity="0.08" stroke="#A2462A" stroke-width="2"/>
+  <text x="24" y="99" fill="#A2462A" font-size="13" font-style="italic">Speech</text>
+  <text x="176" y="89" fill="#1E1A16" font-size="15" font-weight="bold">Medaber, the speaker</text>
+  <text x="176" y="111" fill="#6B635A" font-size="13">Say something meaningful, not gossip</text>
+  <path d="M448 144L448 126" stroke="#1E1A16" stroke-width="1.25" marker-end="url(#a)"/>
+  <rect x="160" y="144" width="576" height="60" rx="6" stroke="#1E1A16" stroke-width="1.25"/>
+  <text x="24" y="179" fill="#6B635A" font-size="13" font-style="italic">Animals</text>
+  <text x="176" y="169" fill="#1E1A16" font-size="15" font-weight="bold">Chai: emotions</text>
+  <text x="176" y="191" fill="#6B635A" font-size="13">Patience over anger, kindness over jealousy</text>
+  <path d="M448 224L448 206" stroke="#1E1A16" stroke-width="1.25" marker-end="url(#a)"/>
+  <rect x="160" y="224" width="576" height="60" rx="6" stroke="#1E1A16" stroke-width="1.25"/>
+  <text x="24" y="259" fill="#6B635A" font-size="13" font-style="italic">Plants</text>
+  <text x="176" y="249" fill="#1E1A16" font-size="15" font-weight="bold">Tzomeach: food, reproduction</text>
+  <text x="176" y="271" fill="#6B635A" font-size="13">Eat mindfully, be faithful</text>
+  <path d="M448 304L448 286" stroke="#1E1A16" stroke-width="1.25" marker-end="url(#a)"/>
+  <rect x="160" y="304" width="576" height="60" rx="6" stroke="#1E1A16" stroke-width="1.25"/>
+  <text x="24" y="339" fill="#6B635A" font-size="13" font-style="italic">Earth</text>
+  <text x="176" y="329" fill="#1E1A16" font-size="15" font-weight="bold">Domem: heaviness</text>
+  <text x="176" y="351" fill="#6B635A" font-size="13">Get up with energy and joy</text>
+</svg>

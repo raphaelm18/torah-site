@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 192" fill="none" font-family="Georgia, serif">
+  <title>Humility sits in the middle</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E1A16"/></marker></defs>
+  <rect width="760" height="192" fill="#FBF8F3"/>
+  <text x="24" y="38" fill="#1E1A16" font-size="17" font-weight="bold">Humility sits in the middle</text>
+  <rect x="24" y="64" width="224" height="104" rx="6" stroke="#1E1A16" stroke-width="1.25"/>
+  <text x="136" y="96" fill="#1E1A16" font-size="15" font-weight="bold" text-anchor="middle">Too little space</text>
+  <text x="136" y="122" fill="#1E1A16" font-size="13" text-anchor="middle">I don’t speak up</text>
+  <text x="136" y="146" fill="#6B635A" font-size="13" font-style="italic" text-anchor="middle">Practice: own your mission</text>
+  <rect x="268" y="64" width="224" height="104" rx="6" fill="#A2462A" fill-opacity="0.08" stroke="#A2462A" stroke-width="2"/>
+  <text x="380" y="96" fill="#1E1A16" font-size="15" font-weight="bold" text-anchor="middle">Humility</text>
+  <text x="380" y="122" fill="#1E1A16" font-size="13" text-anchor="middle">Not bigger, not smaller</text>
+  <text x="380" y="146" fill="#6B635A" font-size="13" font-style="italic" text-anchor="middle">An accurate sense of reality</text>
+  <rect x="512" y="64" width="224" height="104" rx="6" stroke="#1E1A16" stroke-width="1.25"/>
+  <text x="624" y="96" fill="#1E1A16" font-size="15" font-weight="bold" text-anchor="middle">Too much space</text>
+  <text x="624" y="122" fill="#1E1A16" font-size="13" text-anchor="middle">I’m better than them</text>
+  <text x="624" y="146" fill="#6B635A" font-size="13" font-style="italic" text-anchor="middle">Practice: ask what you can learn</text>
+</svg>
